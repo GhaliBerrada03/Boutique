@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Statistiques</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav>
+    <span class="brand">🛍️ Boutique</span>
+    <a th:href="@{/}">Accueil</a>
+    <a th:href="@{/produits}">Produits</a>
+    <a th:href="@{/clients}">Clients</a>
+    <a th:href="@{/commandes}">Commandes</a>
+    <a th:href="@{/commandes/stats}">Statistiques</a>
+</nav>
+<div class="container">
+    <h1>📊 Statistiques</h1>
+
+    <!-- Filtre mois/année -->
+    <form th:action="@{/commandes/stats}" method="get" class="filter-bar">
+        <select name="mois">
+            <option th:each="m : ${#numbers.sequence(1,12)}"
+                    th:value="${m}"
+                    th:text="${m}"
+                    th:selected="${m == mois}">
+            </option>
+        </select>
+        <input type="number" name="annee" th:value="${annee}" min="2020" max="2100" style="width:100px;"/>
+        <button type="submit" class="btn btn-info">Afficher</button>
+    </form>
+
+    <!-- CA mensuel -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="value" th:text="${#numbers.formatDecimal(ca, 1, 2)} + ' DH'"></div>
+            <div class="label">Chiffre d'affaires — mois <span th:text="${mois}"></span> / <span th:text="${annee}"></span></div>
+        </div>
+    </div>
+
+    <!-- Top produits -->
+    <div class="card">
+        <h2>🏆 Produits les plus vendus</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Rang</th>
+                <th>Produit</th>
+                <th>Quantité vendue</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="row, stat : ${topProduits}">
+                <td th:text="${stat.index + 1}"></td>
+                <td th:text="${row[0]}"></td>
+                <td th:text="${row[1]}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(topProduits)}">
+                <td colspan="3" style="text-align:center; color:#888; padding:20px;">Aucune vente enregistrée.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

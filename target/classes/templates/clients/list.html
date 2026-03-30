@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Clients</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav>
+    <span class="brand">🛍️ Boutique</span>
+    <a th:href="@{/}">Accueil</a>
+    <a th:href="@{/produits}">Produits</a>
+    <a th:href="@{/clients}">Clients</a>
+    <a th:href="@{/commandes}">Commandes</a>
+    <a th:href="@{/commandes/stats}">Statistiques</a>
+</nav>
+<div class="container">
+    <div class="top-bar">
+        <h1>👥 Clients</h1>
+        <a th:href="@{/clients/nouveau}" class="btn btn-primary">+ Nouveau client</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${clients}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.nom}"></td>
+            <td th:text="${c.email}"></td>
+            <td class="actions">
+                <a th:href="@{/clients/modifier/{id}(id=${c.id})}" class="btn btn-warning btn-sm">Modifier</a>
+                <a th:href="@{/clients/supprimer/{id}(id=${c.id})}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Supprimer ce client ?')">Supprimer</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(clients)}">
+            <td colspan="4" style="text-align:center; color:#888; padding:20px;">Aucun client enregistré.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

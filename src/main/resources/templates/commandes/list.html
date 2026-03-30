@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Commandes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav>
+    <span class="brand">🛍️ Boutique</span>
+    <a th:href="@{/}">Accueil</a>
+    <a th:href="@{/produits}">Produits</a>
+    <a th:href="@{/clients}">Clients</a>
+    <a th:href="@{/commandes}">Commandes</a>
+    <a th:href="@{/commandes/stats}">Statistiques</a>
+</nav>
+<div class="container">
+    <div class="top-bar">
+        <h1>🧾 Commandes</h1>
+        <a th:href="@{/commandes/nouvelle}" class="btn btn-primary">+ Nouvelle commande</a>
+    </div>
+
+    <!-- Filtres -->
+    <form th:action="@{/commandes}" method="get" class="filter-bar">
+        <select name="statut">
+            <option value="">Tous statuts</option>
+            <option th:each="s : ${statuts}"
+                    th:value="${s}"
+                    th:text="${s}"
+                    th:selected="${s == statutSelect}">
+            </option>
+        </select>
+        <input type="date" name="debut" th:value="${debut}"/>
+        <input type="date" name="fin"   th:value="${fin}"/>
+        <button type="submit" class="btn btn-info">Filtrer</button>
+        <a th:href="@{/commandes}" class="btn btn-warning">Réinitialiser</a>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Client</th>
+            <th>Date</th>
+            <th>Total (DH)</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${commandes}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.client.nom}"></td>
+            <td th:text="${c.dateCreation}"></td>
+            <td th:text="${#numbers.formatDecimal(c.total, 1, 2)}"></td>
+            <td>
+                <span th:switch="${c.statut.name()}">
+                    <span th:case="'EN_PREPARATION'" class="badge badge-prep">En préparation</span>
+                    <span th:case="'EXPEDIEE'"       class="badge badge-warning">Expédiée</span>
+                    <span th:case="'LIVREE'"         class="badge badge-success">Livrée</span>
+                </span>
+            </td>
+            <td class="actions">
+                <a th:href="@{/commandes/detail/{id}(id=${c.id})}" class="btn btn-info btn-sm">Détail</a>
+                <a th:href="@{/commandes/supprimer/{id}(id=${c.id})}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Supprimer cette commande ?')">Supprimer</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(commandes)}">
+            <td colspan="6" style="text-align:center; color:#888; padding:20px;">Aucune commande trouvée.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Produits</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav>
+    <span class="brand">🛍️ Boutique</span>
+    <a th:href="@{/}">Accueil</a>
+    <a th:href="@{/produits}">Produits</a>
+    <a th:href="@{/clients}">Clients</a>
+    <a th:href="@{/commandes}">Commandes</a>
+    <a th:href="@{/commandes/stats}">Statistiques</a>
+</nav>
+<div class="container">
+    <div class="top-bar">
+        <h1>📦 Catalogue Produits</h1>
+        <a th:href="@{/produits/nouveau}" class="btn btn-primary">+ Nouveau produit</a>
+    </div>
+
+    <!-- Filtres -->
+    <form th:action="@{/produits}" method="get" class="filter-bar">
+        <select name="categorie">
+            <option value="">Toutes catégories</option>
+            <option th:each="cat : ${categories}"
+                    th:value="${cat}"
+                    th:text="${cat}"
+                    th:selected="${cat == categorieSelect}">
+            </option>
+        </select>
+        <select name="actif">
+            <option value="">Tous statuts</option>
+            <option value="true"  th:selected="${actifSelect == true}">Actif</option>
+            <option value="false" th:selected="${actifSelect == false}">Inactif</option>
+        </select>
+        <input type="number" name="min" placeholder="Prix min" th:value="${min}" step="0.01"/>
+        <input type="number" name="max" placeholder="Prix max" th:value="${max}" step="0.01"/>
+        <button type="submit" class="btn btn-info">Filtrer</button>
+        <a th:href="@{/produits}" class="btn btn-warning">Réinitialiser</a>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Catégorie</th>
+            <th>Prix (DH)</th>
+            <th>Stock</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${produits}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.nom}"></td>
+            <td th:text="${p.categorie}"></td>
+            <td th:text="${#numbers.formatDecimal(p.prix, 1, 2)}"></td>
+            <td th:text="${p.stock}"></td>
+            <td>
+                <span th:if="${p.actif}" class="badge badge-success">Actif</span>
+                <span th:unless="${p.actif}" class="badge badge-danger">Inactif</span>
+            </td>
+            <td class="actions">
+                <a th:href="@{/produits/modifier/{id}(id=${p.id})}" class="btn btn-warning btn-sm">Modifier</a>
+                <a th:href="@{/produits/toggle/{id}(id=${p.id})}" class="btn btn-info btn-sm"
+                   th:text="${p.actif} ? 'Désactiver' : 'Activer'"></a>
+                <a th:href="@{/produits/supprimer/{id}(id=${p.id})}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Supprimer ce produit ?')">Supprimer</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(produits)}">
+            <td colspan="7" style="text-align:center; color:#888; padding:20px;">Aucun produit trouvé.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

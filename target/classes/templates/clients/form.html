@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Client</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav>
+    <span class="brand">🛍️ Boutique</span>
+    <a th:href="@{/}">Accueil</a>
+    <a th:href="@{/produits}">Produits</a>
+    <a th:href="@{/clients}">Clients</a>
+    <a th:href="@{/commandes}">Commandes</a>
+    <a th:href="@{/commandes/stats}">Statistiques</a>
+</nav>
+<div class="container">
+    <div class="card" style="max-width:480px; margin:0 auto;">
+        <h2 th:text="${client.id == null} ? 'Nouveau client' : 'Modifier le client'"></h2>
+
+        <form th:action="${client.id == null} ? @{/clients/nouveau} : @{/clients/modifier/{id}(id=${client.id})}"
+              th:object="${client}" method="post">
+
+            <div class="form-group">
+                <label>Nom</label>
+                <input type="text" th:field="*{nom}" placeholder="Nom complet"/>
+                <span class="error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" th:field="*{email}" placeholder="email@exemple.com"/>
+                <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:8px;">
+                <button type="submit" class="btn btn-success">Enregistrer</button>
+                <a th:href="@{/clients}" class="btn btn-warning">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

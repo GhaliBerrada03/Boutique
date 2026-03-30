@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Détail commande</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav>
+    <span class="brand">🛍️ Boutique</span>
+    <a th:href="@{/}">Accueil</a>
+    <a th:href="@{/produits}">Produits</a>
+    <a th:href="@{/clients}">Clients</a>
+    <a th:href="@{/commandes}">Commandes</a>
+    <a th:href="@{/commandes/stats}">Statistiques</a>
+</nav>
+<div class="container">
+    <div class="top-bar">
+        <h1>🧾 Commande #<span th:text="${commande.id}"></span></h1>
+        <a th:href="@{/commandes}" class="btn btn-warning">← Retour</a>
+    </div>
+
+    <div class="card">
+        <p><strong>Client :</strong> <span th:text="${commande.client.nom}"></span>
+           (<span th:text="${commande.client.email}"></span>)</p>
+        <p><strong>Date :</strong> <span th:text="${commande.dateCreation}"></span></p>
+        <p><strong>Statut :</strong>
+            <span th:switch="${commande.statut.name()}">
+                <span th:case="'EN_PREPARATION'" class="badge badge-prep">En préparation</span>
+                <span th:case="'EXPEDIEE'"       class="badge badge-warning">Expédiée</span>
+                <span th:case="'LIVREE'"         class="badge badge-success">Livrée</span>
+            </span>
+        </p>
+        <p style="margin-top:8px;"><strong>Total :</strong>
+            <span th:text="${#numbers.formatDecimal(commande.total, 1, 2)} + ' DH'"></span>
+        </p>
+    </div>
+
+    <!-- Changer statut -->
+    <div class="card">
+        <h2>Changer le statut</h2>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a th:each="s : ${statuts}"
+               th:href="@{/commandes/statut/{id}(id=${commande.id}, statut=${s})}"
+               th:text="${s}"
+               class="btn btn-info btn-sm">
+            </a>
+        </div>
+    </div>
+
+    <!-- Lignes de commande -->
+    <div class="card">
+        <h2>Produits commandés</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Prix unitaire (DH)</th>
+                <th>Quantité</th>
+                <th>Sous-total (DH)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="l : ${commande.lignes}">
+                <td th:text="${l.produit.nom}"></td>
+                <td th:text="${#numbers.formatDecimal(l.prixUnitaire, 1, 2)}"></td>
+                <td th:text="${l.quantite}"></td>
+                <td th:text="${#numbers.formatDecimal(l.prixUnitaire * l.quantite, 1, 2)}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

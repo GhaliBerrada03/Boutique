@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Boutique</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav>
+    <span class="brand">🛍️ Boutique</span>
+    <a th:href="@{/produits}">Produits</a>
+    <a th:href="@{/clients}">Clients</a>
+    <a th:href="@{/commandes}">Commandes</a>
+    <a th:href="@{/commandes/stats}">Statistiques</a>
+</nav>
+<div class="container">
+    <h1>Tableau de bord</h1>
+    <div class="home-grid">
+        <a th:href="@{/produits}" class="home-card">
+            <div class="icon">📦</div>
+            <h3>Produits</h3>
+            <p>Gérer le catalogue, stock et activation</p>
+        </a>
+        <a th:href="@{/clients}" class="home-card">
+            <div class="icon">👥</div>
+            <h3>Clients</h3>
+            <p>Gérer la liste des clients</p>
+        </a>
+        <a th:href="@{/commandes}" class="home-card">
+            <div class="icon">🧾</div>
+            <h3>Commandes</h3>
+            <p>Créer et suivre les commandes</p>
+        </a>
+        <a th:href="@{/commandes/stats}" class="home-card">
+            <div class="icon">📊</div>
+            <h3>Statistiques</h3>
+            <p>Chiffre d'affaires et top produits</p>
+        </a>
+    </div>
+</div>
+</body>
+</html>
